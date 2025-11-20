@@ -15,7 +15,9 @@ defmodule LabPhoenixLive.Application do
       # Start a worker by calling: LabPhoenixLive.Worker.start_link(arg)
       # {LabPhoenixLive.Worker, arg},
       # Start to serve requests, typically the last entry
-      LabPhoenixLiveWeb.Endpoint
+      LabPhoenixLiveWeb.Endpoint,
+
+      LabPhoenixLive.Counter
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

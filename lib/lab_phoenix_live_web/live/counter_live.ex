@@ -2,29 +2,34 @@ defmodule LabPhoenixLiveWeb.CounterLive do
   use LabPhoenixLiveWeb, :live_view
 
   alias Phoenix.PubSub
+  alias LabPhoenixLive.Counter
 
   @topic "global_counter"
 
   def mount(_params, _session, socket) do
     PubSub.subscribe(LabPhoenixLive.PubSub, @topic)
 
+    count_state = Counter.get()
+
     {
       :ok,
-      assign(socket, count: 0)
+      assign(socket, count: count_state)
     }
   end
 
   def handle_event("inc", _value, socket) do
-    PubSub.broadcast(LabPhoenixLive.PubSub, @topic, :increase)
+    Counter.increment()
+
     {
       :noreply,
       socket
     }
   end
 
-  def handle_info(:increase, socket) do
+  def handle_info({:counter_updated, new_value}, socket) do
+
     {
-      :noreply, update(socket, :count, &(&1 + 1))
+      :noreply, assign(socket, count: new_value)
     }
   end
 
