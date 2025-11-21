@@ -1,6 +1,28 @@
 <Layouts.flash_group flash={@flash} />
 <div class="left-[40rem] fixed inset-y-0 right-0 z-0 hidden lg:block xl:left-[50rem]">
-  <svg
+  <div class="flex flex-col bg-white min-h-full">
+    <div class="basis-64 bg-orange-50 flex-grow">
+      <%= live_render(@conn, LabPhoenixLiveWeb.CounterLive, id: "counter-main") %>
+    </div>
+    <div class="basis-64 bg-orange-100 flex-grow-4">
+      <div class="card bg-base-100 w-96 shadow-sm">
+        <figure>
+          <img
+            src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
+            alt="Shoes" />
+        </figure>
+        <div class="card-body">
+          <h2 class="card-title">Card Title</h2>
+          <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
+          <div class="card-actions justify-end">
+            <button class="btn btn-primary">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- <svg
     viewBox="0 0 1480 957"
     fill="none"
     aria-hidden="true"
@@ -36,7 +58,7 @@
       fill="#A41C42"
       fill-opacity=".2"
     />
-  </svg>
+  </svg> -->
 </div>
 <div class="px-4 py-10 sm:px-6 sm:py-28 lg:px-8 xl:px-28 xl:py-32">
   <div class="mx-auto max-w-xl lg:mx-0">

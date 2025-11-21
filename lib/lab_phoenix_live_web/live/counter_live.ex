@@ -35,15 +35,19 @@ defmodule LabPhoenixLiveWeb.CounterLive do
 
   def render(assigns) do
     ~H"""
-    <div class="p-10 text-center">
-      <h1 class="text-4xl font-bold">Counter: <%= @count %></h1>
+    <div class="p-10 text-center flex flex-col justify-center items-center h-full">
+      <div class="mx-0 py-3">
+        <h1 class="text-4xl font-bold text-cyan-800">Counter: <%= @count %></h1>
+      </div>
 
-      <button
-        phx-click="inc"
-        class="mt-4 px-4 py-2 bg-blue-600 text-white rounded"
-      >
-        + Tambah
-      </button>
+      <div>
+        <button
+          phx-click="inc"
+          class="btn btn-neutral"
+        >
+          + Tambah
+        </button>
+      </div>
     </div>
     """
   end

@@ -18,6 +18,7 @@ defmodule LabPhoenixLiveWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    # live "/", HomeLive
     live "/counter", CounterLive
   end
 
